@@ -26,7 +26,7 @@ ML Price Predictor — linear regression, R², MAE</textarea>
 <button onclick="analyse()">Analyse resume</button><div class="score" id="score">—</div><div class="bar"><i id="bar" style="width:0%"></i></div><p id="feedback"></p>
 <h2>Bullet improver</h2><input id="bullet" placeholder="made a website for studying"><button class="ghost" onclick="improve()">Improve bullet</button><p id="improved"></p>
 <h2>Cover letter</h2><input id="company" placeholder="Company name"><button class="ghost" onclick="cover()">Generate cover letter</button><pre id="coverOut" style="white-space:pre-wrap;color:#ccc"></pre>
-<button onclick="window.print()">Download / print PDF</button></section>
+<h2>Your own AI API key (optional)</h2><input id="byok" type="password" placeholder="Paste YOUR API key — stored only in your browser, never sent to Nilesh"><p>BYOK: no owner key is included. Cloud AI features, if added, use only your key and your billing.</p><button onclick="localStorage.setItem('byok',document.getElementById('byok').value);alert('Saved locally in your browser only')">Save my key locally</button><button onclick="window.print()">Download / print PDF</button></section>
 <section class="card"><h2>Live preview</h2><div id="preview"></div></section>
 </main><script>
 const $=id=>document.getElementById(id);
