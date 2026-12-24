@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Resume Builder — Nilesh Bugalia</title><meta name="description" content="ATS resume builder with live preview, keyword matching, bullet improver and cover letter generator.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0a0a12;color:#fff}
+header{padding:44px 5vw 10px}h1{font-size:clamp(2.4rem,7vw,5rem);line-height:.92;margin:.1em 0}h1 em{color:#ffb020;font-style:normal}p{color:#aaa;line-height:1.6}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 5vw 60px}@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#12121e;border:1px solid #26263a;border-radius:20px;padding:22px}input,textarea,select,button{width:100%;padding:12px;border-radius:12px;border:1px solid #33334d;background:#0b0b16;color:#fff;margin:6px 0;font:inherit}
+textarea{min-height:90px}button{background:#ffb020;color:#111;border:0;font-weight:900;cursor:pointer}button.ghost{background:#1c1c2e;color:#fff}
+#preview{background:#fff;color:#111;border-radius:8px;padding:34px;min-height:700px}#preview h2{margin:0;font-size:2rem}#preview h3{border-bottom:2px solid #ffb020;padding-bottom:4px;margin:20px 0 8px}#preview p,#preview li{color:#333}
+.score{font-size:3rem;font-weight:900;color:#ffb020}.bar{height:12px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ffb020;transition:width .4s}
+@media print{header,.editor{display:none}main{grid-template-columns:1fr;padding:0}#preview{box-shadow:none}}
+</style></head><body>
+<header><small>NILESH BUGALIA · PROJECT 10 · AMBER THEME</small><h1>AI Resume <em>Builder</em></h1>
+<p>Live preview · ATS score · job-description keyword match · bullet improver · cover letter · print to PDF. Your data stays in your browser.</p></header>
+<main>
+<section class="card editor"><h2>Your details</h2>
+<input id="name" value="Nilesh Bugalia"><input id="role" value="Class 12 Student · Freelancer · Developer">
+<input id="contact" value="Bikaner, Rajasthan · fonz4616@gmail.com · +91 97992 11121 · github.com/BITS-BEYOND-CTRL">
+<textarea id="summary">Student developer and freelancer who shipped 9 public projects: JEE study systems, a FastAPI backend, React Native app, finance/gym/CRM web apps and an ML price predictor. Average at everything, relentless at becoming better.</textarea>
+<textarea id="skills">JavaScript, HTML & CSS, React Native, TypeScript, Python, FastAPI, SQLite, Docker, Three.js, GSAP, GitHub, Machine Learning, UI Design</textarea>
+<textarea id="projects">JEE Revision Tracker — 54-unit system, spaced revision, readiness score, lo-fi focus room
+JEE Formula & PYQ Vault — 100 flashcards, PYQ analytics
+JEE Study API — FastAPI + SQLite + Docker, 10 tests
+AI Finance Intelligence — SIP prediction, expenses, affordability
+ML Price Predictor — linear regression, R², MAE</textarea>
+<h2>ATS + job match</h2><textarea id="jd" placeholder="Paste a job description here to check keyword match…"></textarea>
+<button onclick="analyse()">Analyse resume</button><div class="score" id="score">—</div><div class="bar"><i id="bar" style="width:0%"></i></div><p id="feedback"></p>
+<h2>Bullet improver</h2><input id="bullet" placeholder="made a website for studying"><button class="ghost" onclick="improve()">Improve bullet</button><p id="improved"></p>
+<h2>Cover letter</h2><input id="company" placeholder="Company name"><button class="ghost" onclick="cover()">Generate cover letter</button><pre id="coverOut" style="white-space:pre-wrap;color:#ccc"></pre>
+<button onclick="window.print()">Download / print PDF</button></section>
+<section class="card"><h2>Live preview</h2><div id="preview"></div></section>
+</main><script>
+const $=id=>document.getElementById(id);
+function render(){const li=t=>t.split('\n').filter(Boolean).map(x=>`<li>${x}</li>`).join('');
+$('preview').innerHTML=`<h2>${$('name').value}</h2><p><b>${$('role').value}</b><br>${$('contact').value}</p><h3>Summary</h3><p>${$('summary').value}</p><h3>Skills</h3><p>${$('skills').value}</p><h3>Projects</h3><ul>${li($('projects').value)}</ul><h3>Education</h3><p>Class 12 · JEE Main 2027 aspirant · Bikaner, Rajasthan</p><h3>Achievements</h3><ul><li>Badminton — state level</li><li>Kudo — national level</li><li>9 public projects shipped on GitHub</li></ul>`;
+localStorage.setItem('resume',JSON.stringify({n:$('name').value,r:$('role').value}))}
+document.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',render));
+function analyse(){const text=($('summary').value+' '+$('skills').value+' '+$('projects').value).toLowerCase();
+let s=40;if($('contact').value.includes('@'))s+=10;if(/\d/.test(text))s+=15;if(text.length>400)s+=15;if($('skills').value.split(',').length>=8)s+=10;
+const jd=$('jd').value.toLowerCase();let match='';
+if(jd){const words=[...new Set(jd.match(/[a-z]{4,}/g)||[])];const hit=words.filter(w=>text.includes(w));const pct=words.length?Math.round(hit.length/words.length*100):0;s=Math.round((s+pct)/2);match=` Job keyword match ${pct}% (${hit.length}/${words.length}). Missing examples: ${words.filter(w=>!text.includes(w)).slice(0,8).join(', ')}.`}
+s=Math.min(98,s);$('score').textContent=s+'/100';$('bar').style.width=s+'%';
+$('feedback').textContent=(s>=80?'Strong ATS resume. ':s>=60?'Good — add more numbers and keywords. ':'Add metrics, skills and a fuller summary. ')+match}
+function improve(){const b=$('bullet').value.trim();if(!b)return;$('improved').textContent='Built and shipped: '+b.replace(/^made/i,'a production-ready')+' — measurable result, public on GitHub, used daily.'}
+function cover(){const c=$('company').value||'your company';$('coverOut').textContent=`Dear ${c} team,\n\nI am ${$('name').value}, a ${$('role').value} from Bikaner. I have shipped 9 public projects across web, mobile, backend APIs and machine learning, including a FastAPI service with 10 passing tests and live GitHub Pages products.\n\nI would love to bring that builder energy to ${c}.\n\nPortfolio: bits-beyond-ctrl.github.io\n\nRegards,\n${$('name').value}`}
+render();analyse();
+</script></body></html>
