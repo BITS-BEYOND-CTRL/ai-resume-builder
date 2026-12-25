@@ -1,5 +1,7 @@
 # AI Resume Builder
 
+> 🌐 **Live website:** [https://bits-beyond-ctrl.github.io/ai-resume-builder/](https://bits-beyond-ctrl.github.io/ai-resume-builder/) — quick look, no install needed.
+
 ATS score, job-description keyword match, bullet improver, cover-letter generator, live preview and print-to-PDF. Built by **Nilesh Bugalia**. Data stays in your browser.
 
 References studied: Rezi (ATS scoring), Kickresume (design + AI writer), Teal (job matching), Jobscan (keyword gap), Enhancv (storytelling).
